@@ -1,3 +1,5 @@
+> **이전 구현 보존본:** 이 문서는 2026-11-24 스토리보드 구조다. 현재 프로그램은 [프롬프트 하네스](../prompt-harness/docs/architecture.md)를 따른다.
+
 # 현재 영상 작업실 아키텍처
 
 2026-11-24 사용자 결정으로 이전 8765 GUI·CLI·모의 제작 **실행 코드와 전용 테스트·예제**를 제거했다. 초기 구상 하네스의 스킬·안내는 이력으로 보존한다. 실행 진입점은 `storyboard_web.py` 하나다. [제거 결정](decisions/0021-remove-legacy-runtime.md) · [역공학 설계 문서](reverse-engineering/README.md) · [HTML 구조도](architecture.html)

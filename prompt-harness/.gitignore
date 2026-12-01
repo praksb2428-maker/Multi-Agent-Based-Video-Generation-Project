@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv/
+workspace/
+__pycache__/
+*.py[codz]
+*.log
