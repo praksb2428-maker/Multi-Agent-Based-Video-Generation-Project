@@ -60,3 +60,52 @@ test('one confirmation submits exact pair candidate without selecting proposals'
  p.elements.get('intent-confirm').checked=true;p.elements.get('intent-confirm').onchange();p.elements.get('intent-approve').onclick();await tick();
  assert.equal(p.elements.get('intent-approve').disabled,true);
 });
+
+test('checked approval with a pending question explains the blocker without posting',async()=>{
+ const p=page();await tick();const v=run();v.purpose='video';v.outputs.enhance.value.questions=['추가 조건을 확인해야 합니다'];
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ p.elements.get('intent-confirm').checked=true;p.elements.get('intent-confirm').onchange();
+ assert.equal(p.elements.get('intent-approve').disabled,true);
+ assert.equal(p.elements.get('intent-blocker').hidden,false);
+ assert.match(p.elements.get('intent-blocker').textContent,/추가 조건을 확인해야 합니다/);
+ assert.match(p.elements.get('intent-blocker').textContent,/새 작업/);
+ assert.match(p.elements.get('english-progress').textContent,/아직 시작하지 않았습니다/);
+ assert.equal(p.calls.length,1);
+});
+
+test('a new candidate without questions clears the old blocker but still needs human approval',async()=>{
+ const p=page();await tick();const v=run();v.outputs.enhance.value.questions=['확인 필요'];
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ const next=run();next.id='c'.repeat(32);vm.runInContext('render('+JSON.stringify(next)+')',p.context);
+ assert.equal(p.elements.get('intent-blocker').hidden,true);
+ assert.equal(p.elements.get('intent-blocker').textContent,'');
+ assert.equal(p.elements.get('intent-confirm').checked,false);
+ assert.equal(p.elements.get('intent-approve').disabled,true);
+ assert.match(p.elements.get('english-progress').textContent,/승인하면/);
+});
+
+test('in-progress and blocked translation statuses never expose unverified English as final',async()=>{
+ const p=page();await tick();const v=run('running');v.active_stage='translate';
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ assert.match(p.elements.get('english-progress').textContent,/translate 단계 진행 중/);
+ assert.equal(p.elements.get('english-final').textContent,'');
+ v.state='blocked';v.outputs.translate={value:{positive:'Unverified text',negative:'Unverified exclusions'}};
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ assert.match(p.elements.get('english-progress').textContent,/작업이 중단/);
+ assert.equal(p.elements.get('english-final').textContent,'');
+ assert.equal(p.elements.get('english-export').hidden,true);
+});
+
+test('legacy pending work requires a new run while historical completed English stays visible',async()=>{
+ const p=page();await tick();const v=run();v.prompt_contract_version=5;
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ p.elements.get('intent-confirm').checked=true;p.elements.get('intent-confirm').onchange();
+ assert.equal(p.elements.get('intent-approve').disabled,true);
+ assert.match(p.elements.get('intent-blocker').textContent,/이전 승인 계약/);
+ assert.match(p.elements.get('english-progress').textContent,/새 작업/);
+ assert.doesNotMatch(p.elements.get('english-progress').textContent,/승인하면/);
+ v.state='completed';v.outputs.translate={value:{positive:'Previously verified positive',negative:'Previously verified negative'}};
+ vm.runInContext('render('+JSON.stringify(v)+')',p.context);
+ assert.match(p.elements.get('english-final').textContent,/Previously verified positive/);
+ assert.equal(p.elements.get('english-export').hidden,false);
+});

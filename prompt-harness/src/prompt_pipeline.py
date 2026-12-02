@@ -10,6 +10,7 @@ from src.prompt_contract6 import COMMON,ROLES,STAGE_ROLES,schema,validate_output
 from src.prompt_contract5 import approved_intent as legacy_draft_intent
 from src.prompt_api import ResponsesClient,APIError
 from src.prompt_contract6 import CONTRACT_VERSION,GroundingError,cited_evidence,validate_grounding
+from src.prompt_references import build_profile,request_profile,public_profile,GUIDANCE,ReferenceLibraryError
 
 WORKFLOW='api-prompt-v1'
 
@@ -41,13 +42,15 @@ class PromptPipeline:
                 old=read_json(path)
                 if old['sha256']!=fp:raise Conflict('같은 시작 ID의 입력을 바꿀 수 없습니다.')
                 return self.owner.get(old['run_id'])
+            reference_profile=build_profile(b['brief'],b['purpose'])
             run=secrets.token_hex(16);folder=self.store.folder(run);folder.mkdir()
             for name in ('events','artifacts','attempts'):(folder/name).mkdir()
             s={'schema_id':'HarnessRun','schema_version':1,'id':run,'revision':0,'workflow':WORKFLOW,
                'state':'running','active_stage':'enhance','brief':b['brief'],'purpose':b['purpose'],'prompt_contract_version':CONTRACT_VERSION,
                'identity':identity,'expires':now()+3600,'authorized':True,'max_calls':7,'calls':[],
                'repair_count':0,'repair_limit':1,'actions':{},'outputs':{},'artifacts':[],
-               'candidate':None,'approved_intent':None,'selected_proposals':[],'approved_selection':None,'issue':None}
+               'candidate':None,'approved_intent':None,'selected_proposals':[],'approved_selection':None,'issue':None,
+               'reference_profile':reference_profile,'reference_sha256':digest(reference_profile)}
             self.store.commit(s,'api_start_authorized')
             exclusive(path,canonical({'run_id':run,'sha256':fp}))
         self.enqueue(run);return self.owner.get(run)
@@ -86,6 +89,7 @@ class PromptPipeline:
                 'budget':{'used':len(s['calls']),'limit':7},'model':s['identity']['model'],
                 'prompt_contract_version':s.get('prompt_contract_version',1),
                 'selected_proposals':s.get('selected_proposals',[]),
+                'enhancement_references':public_profile(s),
                 'calls':[{'stage':c['request']['stage'],'role':c['request']['role'],'phase':c['phase'],'issue':c.get('issue')} for c in s['calls']],
                 'outputs':{k:self.public_output(s,k) for k in s['outputs']},
                 'task':None,'artifacts':[]}
@@ -121,7 +125,10 @@ class PromptPipeline:
         if any(t.is_alive() for t in self.threads):raise RuntimeError('API worker 정리 미확인')
     def context(self,s,stage):
         result={'purpose':s['purpose'],'original':s['brief'],'original_segments':segments(s['brief']),'contract_version':6}
-        if stage=='enhance':return result,[]
+        if stage=='enhance':
+            profile=request_profile(s)
+            if profile is not None:result['reference_library']=profile
+            return result,[]
         if not s['approved_intent']:raise ContractError('사용자의 의도 승인이 필요합니다.')
         result.update(approved_intent=copy.deepcopy(s['approved_selection']['intent']),approved_intent_sha256=digest(s['approved_selection']))
         result['approved_draft']=copy.deepcopy(s['approved_selection']['draft'])
@@ -156,7 +163,9 @@ class PromptPipeline:
                 s.update(state='blocked',issue='grant_expired_or_call_limit');self.store.commit(s,'api_hold');return False
             if any(c['request']['stage']==stage for c in s['calls']):
                 s.update(state='blocked',issue='reserved_call_no_retry');self.store.commit(s,'api_hold');return False
-            context,ids=self.context(s,stage)
+            try:context,ids=self.context(s,stage)
+            except ReferenceLibraryError:
+                s.update(state='blocked',issue='reference_profile_invalid');self.store.commit(s,'api_reference_hold');return False
             if stage.startswith('review'):
                 try:review_budget(context['review_checks'])
                 except GroundingError as error:
@@ -164,9 +173,10 @@ class PromptPipeline:
             binding=digest({'stage':stage,'context':context})
             korean=bool(re.search('[가-힣]',s['brief']))
             language_note='\n이번 단계의 보강 요약·조건·제안·질문과 번역 전 프롬프트는 한국어로 작성하세요. 영어 번역은 translate 단계에서만 수행합니다.' if korean and stage in ('enhance','compose','refine') else ''
+            reference_note='\n'+GUIDANCE if stage=='enhance' and 'reference_library' in context else ''
             req={'id':secrets.token_hex(16),'run_id':run,'stage':stage,'role':STAGE_ROLES[stage],
                  'identity':s['identity'],'context':context,'binding_sha256':binding,
-                 'instructions':COMMON+'\n'+ROLES[STAGE_ROLES[stage]]+language_note,'schema':schema(stage,binding,s['purpose'],ids,context.get('review_checks'),source_korean=korean)}
+                 'instructions':COMMON+'\n'+ROLES[STAGE_ROLES[stage]]+reference_note+language_note,'schema':schema(stage,binding,s['purpose'],ids,context.get('review_checks'),source_korean=korean)}
             req['sha256']=digest(req)
             exclusive(self.store.folder(run)/'attempts'/('api-'+req['id']+'.json'),canonical(req))
             s['calls'].append({'request':req,'phase':'sending'})

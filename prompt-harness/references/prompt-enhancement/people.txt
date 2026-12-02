@@ -1,0 +1,71 @@
+사람
+
+포시티브
+A photorealistic photograph of [person description], captured with natural proportions, lifelike detail, and a believable photographic appearance.
+
+Appearance:
+[Age range, facial structure, skin tone, eye color, and distinguishing features]. Preserve subtle natural facial asymmetry, realistic skin pores, fine facial hair, and gentle tonal variation. Skin looks healthy and natural, with detail appropriate to the camera distance.
+
+Hair:
+[Hair color, length, texture, and hairstyle]. Show naturally grouped strands, a believable hairline, subtle flyaway hairs, and realistic highlights.
+
+Clothing:
+[Garments, colors, fabrics, footwear, and accessories]. Include accurate seams, natural folds, fabric weight, and believable fit. Materials respond realistically to the lighting.
+
+Pose:
+[Body position, arm placement, hand position, and leg placement]. Maintain balanced weight distribution, anatomically correct joints, relaxed shoulders, and naturally curved fingers.
+
+Expression:
+[Gaze direction and facial expression]. Capture a spontaneous, believable expression with subtle tension around the eyes and mouth.
+
+Composition:
+[Headshot, waist-up, or full-body framing], photographed from [camera height and angle]. Use natural perspective, realistic facial proportions, and clear separation between the subject and background.
+
+Setting:
+[Location, time of day, surroundings, and relevant props]. Include realistic environmental details and convincing contact with nearby surfaces.
+
+Lighting:
+[Light source, direction, softness, and color]. Maintain consistent shadows, natural eye catchlights, realistic skin tones, and restrained highlights.
+
+Photography:
+[Portrait lens or focal length], [depth of field], precise focus on the eyes, realistic optical detail, subtle photographic grain, balanced exposure, and restrained color grading. Preserve natural skin texture without excessive retouching.
+
+네거티브
+anime, manga, cartoon, illustration, painting, sketch,
+3D render, CGI, game character, doll, mannequin,
+uncanny appearance, artificial face, generic synthetic face,
+
+incorrect age appearance, distorted facial proportions,
+excessive facial symmetry, misaligned eyes, mismatched pupils,
+crossed eyes, warped iris, duplicated facial features,
+deformed ears, distorted teeth, unnatural expression,
+
+plastic skin, waxy skin, porcelain skin, rubbery skin,
+airbrushed skin, excessive smoothing, beauty filter,
+oversharpened pores, exaggerated skin texture, repeated pore patterns,
+unnatural skin color, excessive makeup, oily highlights,
+
+painted hair, helmet hair, fused hair strands,
+unnatural hairline, duplicated hair sections, floating hair,
+
+incorrect anatomy, broken joints, twisted torso,
+dislocated shoulders, elongated neck, distorted limbs,
+malformed hands, extra fingers, fused fingers, missing fingers,
+duplicated hands, extra limbs, duplicated body,
+floating feet, impossible pose, incorrect weight distribution,
+
+clothing fused with skin, melted fabric, impossible seams,
+inconsistent fabric folds, floating jewelry, duplicated accessories,
+body intersecting objects, incorrect object grip,
+
+fisheye distortion, stretched face, exaggerated perspective,
+unintended cropping, blurry eyes, excessive background blur,
+artificial bokeh, cutout edges, hair masking artifacts,
+inconsistent light direction, conflicting shadows,
+missing contact shadows, impossible reflections,
+
+overexposure, underexposure, excessive HDR, excessive bloom,
+oversaturated colors, unnatural color grading, crushed shadows,
+oversharpening halos, smeared details, compression artifacts,
+low resolution, pixelation, motion-blurred face,
+text, caption, logo, signature, watermark

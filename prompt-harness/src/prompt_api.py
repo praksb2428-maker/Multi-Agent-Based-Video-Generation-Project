@@ -96,4 +96,10 @@ class ResponsesClient:
             finally:error.close()
             raise APIError(code,error.code) from None
         except APIError:raise
+        except (PermissionError,urllib.error.URLError) as error:
+            reason=getattr(error,'reason',error)
+            code='network_access_denied' if isinstance(reason,PermissionError) or getattr(reason,'winerror',None)==10013 else 'outcome_unknown'
+            # Even with a known local cause, do not assume the provider did not
+            # receive a request or permit an automatic replay of a paid call.
+            raise APIError(code,unknown=True) from None
         except Exception:raise APIError('outcome_unknown',unknown=True) from None

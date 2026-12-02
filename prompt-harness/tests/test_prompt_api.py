@@ -40,6 +40,30 @@ class APIContractTests(unittest.TestCase):
         (self.root/'.env').write_text('OPENAI_API_KEY=other-secret\nOPENAI_TEXT_MODEL=synthetic-model\n')
         with self.assertRaises(APIError):client.execute(req)
         self.assertEqual(len(opener.requests),0)
+    def test_direct_network_permission_failure_is_sanitized_unknown_and_not_retried(self):
+        opener=Opener(PermissionError(13,'synthetic-secret'))
+        client=ResponsesClient(self.root,opener)
+        with self.assertRaises(APIError) as raised:client.execute(self.request(client))
+        self.assertEqual(raised.exception.code,'network_access_denied')
+        self.assertTrue(raised.exception.unknown)
+        self.assertNotIn('synthetic-secret',str(raised.exception))
+        self.assertEqual(len(opener.requests),1)
+    def test_url_wrapped_network_permission_failure_keeps_no_replay_semantics(self):
+        opener=Opener(urllib.error.URLError(PermissionError(13,'synthetic-secret')))
+        client=ResponsesClient(self.root,opener)
+        with self.assertRaises(APIError) as raised:client.execute(self.request(client))
+        self.assertEqual(raised.exception.code,'network_access_denied')
+        self.assertTrue(raised.exception.unknown)
+        self.assertNotIn('synthetic-secret',str(raised.exception))
+        self.assertEqual(len(opener.requests),1)
+    def test_other_transport_failures_still_remain_unknown_without_retries(self):
+        opener=Opener(urllib.error.URLError('synthetic-private-detail'))
+        client=ResponsesClient(self.root,opener)
+        with self.assertRaises(APIError) as raised:client.execute(self.request(client))
+        self.assertEqual(raised.exception.code,'outcome_unknown')
+        self.assertTrue(raised.exception.unknown)
+        self.assertNotIn('synthetic-private-detail',str(raised.exception))
+        self.assertEqual(len(opener.requests),1)
     def test_review_wire_schema_has_bounded_ids_and_no_generated_quote_fields(self):
         context={'purpose':'image','review_items':[{'id':'R1','polarity':'positive','source_quote':'대상 하나','target_quote':'대상 하나'}]}
         ids=['R1','purpose'];context['review_checks']=review_plan(ids,context['review_items'])

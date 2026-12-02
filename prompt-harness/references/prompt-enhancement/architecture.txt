@@ -1,0 +1,61 @@
+건축물, 구조
+
+포시티브
+A photorealistic architectural photograph of [structure type and name], located in [setting], featuring [architectural style] and believable real-world construction.
+
+Structure:
+[Overall shape, height, scale, number of levels, and defining architectural features]. Maintain coherent geometry, consistent proportions, aligned structural elements, and plausible load-bearing connections.
+
+Materials:
+[Primary materials, colors, surface finishes, and construction details]. Show realistic material thickness, joints, seams, fasteners, and surface texture. Include subtle weathering appropriate to the structure’s age and environment.
+
+Details:
+[Windows, doors, columns, beams, railings, stairs, roof, and other relevant elements]. Keep repeated components consistent in scale and spacing, with clearly defined edges and believable attachment points.
+
+Environment:
+[Urban, rural, coastal, mountain, or other surroundings]. Include [landscape, roads, vegetation, or neighboring buildings] at an appropriate scale. Anchor the structure naturally to the ground with convincing foundations and contact shadows.
+
+Composition:
+[Wide exterior view, street-level view, aerial view, or detail shot], photographed from [camera position and angle]. Use controlled architectural perspective, consistent vanishing points, and clearly readable spatial depth. Keep the main structural features unobstructed.
+
+Lighting:
+[Time of day, weather, light direction, and softness]. Render consistent cast shadows, realistic window reflections, material-specific highlights, and balanced exposure across bright and shaded surfaces.
+
+Photography:
+Professional architectural photography, realistic optics, sharp structural details, natural material variation, restrained color grading, and depth of field appropriate to the scene. Preserve a convincing sense of scale and physical presence.
+
+네거티브
+cartoon, anime, illustration, painting, sketch,
+obvious CGI, game-engine appearance, miniature model,
+toy-like structure, artificial materials, excessive digital polish,
+
+warped architecture, melted geometry, distorted proportions,
+inconsistent scale, impossible construction, unsupported structural elements,
+floating building, disconnected beams, intersecting columns,
+misaligned floors, broken roof geometry, impossible cantilevers,
+
+uneven window spacing, duplicated doors, inconsistent window sizes,
+windows crossing floor slabs, stairs leading nowhere,
+irregular stair risers, disconnected railings, floating balconies,
+missing connections, fused components, nonsensical construction details,
+
+stretched textures, repeated texture patterns, visible texture tiling,
+plastic concrete, rubbery metal, smeared brickwork,
+incorrect material thickness, excessive weathering,
+unrealistic glass, inconsistent reflections,
+
+incorrect perspective, conflicting vanishing points,
+unintentionally leaning verticals, fisheye distortion,
+extreme wide-angle stretching, tilted horizon,
+unintended cropping, obscured structural features,
+cluttered composition, inconsistent environmental scale,
+
+floating vegetation, duplicated surroundings, disconnected ground,
+missing contact shadows, conflicting shadows,
+impossible reflections, inconsistent light direction,
+overexposure, underexposure, excessive HDR,
+oversaturated colors, excessive bloom, artificial atmospheric haze,
+
+blurred details, low resolution, pixelation, noisy surfaces,
+oversharpening halos, compression artifacts,
+unintended text, illegible signage, logo, signature, watermark

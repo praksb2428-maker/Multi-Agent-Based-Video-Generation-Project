@@ -1,0 +1,70 @@
+2d 캐릭터 기준
+
+
+포시티브 프롬포트
+A highly detailed hand-drawn 2D anime illustration of [character name], portrayed as [character identity or concept].
+
+Character accuracy:
+Preserve [recognizable facial features, characteristic colors, and defining traits]. The character has [age appearance], [body proportions], [skin tone], [face shape], and [eye color and shape]. Maintain a consistent, recognizable appearance.
+
+Hair:
+[Hair color, length, texture, hairstyle, bangs, and accessories]. Render clear flowing hair masses, fine individual strands, and natural movement consistent with the pose and wind.
+
+Clothing:
+[Outfit type, individual garments, colors, materials, footwear, and accessories]. Render believable garment construction, layered fabric, seams, folds, and natural fabric tension. Keep each item clearly separated and securely attached.
+
+Pose:
+[Standing or seated position, body orientation, weight distribution, arm placement, hand gestures, and leg positions]. Maintain coherent anatomy, relaxed joints, realistic hand proportions, and believable contact with surrounding objects.
+
+Expression:
+[Gaze direction, eye expression, eyebrows, mouth shape, and head tilt]. Convey [intended emotion and personality] through subtle, consistent facial details.
+
+Composition:
+[Framing, camera height, viewing angle, and character placement]. Keep [important features] clearly visible, with a readable silhouette, balanced negative space, and natural perspective.
+
+Background:
+[Location, time of day, environmental details, and relevant props]. Keep the setting visually coherent and subordinate to the character.
+
+Lighting:
+[Main light direction, light color, fill light, and rim light]. Preserve readable facial features, consistent cast shadows, and material-appropriate reflections.
+
+Visual treatment:
+[Desired anime or manga visual characteristics], precise expressive linework, controlled line weight, clean cel shading, restrained gradients, and carefully chosen colors. Maintain the established character design and a fully two-dimensional illustrated appearance.
+
+Quality:
+professional anime key visual, coherent anatomy, carefully drawn hands, sharp focal details, consistent rendering, high-resolution illustration
+
+
+네거티브 프롬포트
+incorrect character design, generic face, inconsistent facial features,
+incorrect age appearance, incorrect body proportions,
+incorrect eye color, mismatched pupils, misaligned eyes,
+distorted face, unintended expression, exaggerated facial features,
+
+incorrect hair color, incorrect hair length, incorrect hairstyle,
+missing required hair accessories, unwanted hair accessories,
+tangled hair strands, hair fused with clothing,
+
+incorrect outfit, incorrect clothing colors, missing garments,
+unwanted accessories, duplicated ornaments, floating accessories,
+fused clothing layers, ambiguous garment edges, nonsensical fabric folds,
+
+incorrect pose, stiff posture, twisted torso, broken spine,
+dislocated shoulders, disconnected joints, unnatural weight distribution,
+malformed hands, extra fingers, fused fingers, missing fingers,
+extra limbs, duplicated body parts, floating feet,
+body intersecting props, impossible object grip,
+
+unintended cropping, obscured face, hidden hands,
+extreme foreshortening, fisheye distortion, unintended tilted horizon,
+unreadable silhouette, cluttered composition, distracting background,
+
+inconsistent light direction, impossible reflections, muddy shadows,
+overexposure, underexposure, excessive bloom, oversaturated skin,
+plastic skin, waxy skin, excessive gloss, overprocessed shading,
+
+3D render, CGI, game-engine appearance, photorealistic rendering,
+synthetic textures, melted details, broken outlines, wobbly contours,
+inconsistent line weight, random detail noise, oversharpening halos,
+low resolution, blur, pixelation, compression artifacts,
+text, caption, speech bubble, logo, signature, watermark

@@ -1,0 +1,14 @@
+{
+  "architecture": {
+    "original_filename": "건축물, 구조.txt",
+    "sha256": "ceb0caadb06dfc7357e8451f49d73f5564572ea988e343918be237633b1f8a2d"
+  },
+  "anime_2d": {
+    "original_filename": "2d 캐릭터.txt",
+    "sha256": "cb51a6d159f21a6784847ac254f87e7b68dfb4ae70e937b928e57af6b9947852"
+  },
+  "people": {
+    "original_filename": "사람.txt",
+    "sha256": "5ec9f7b730f52ce84dce63a6912c9e539801ae5c287983d49e62af531e060401"
+  }
+}
