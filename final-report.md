@@ -85,7 +85,7 @@
 
 ## 4.4. 디렉토리 구조
 
-- 현재 앱은 `prompt-harness/`에 분리했다. 루트의 이전 스토리보드 코드와 보고서·제안서는 개발 이력으로 보존하며 현재 실행 경로와 구분한다.
+- 현재 앱은 `prompt-harness/`에 둔다. 루트의 보고서·제안서와 보고서 이미지는 보존한다. 이전 스토리보드 코드와 전용 테스트·설정·설계는 2026-12-02 현재 트리에서 정리했으며, 정리 전 커밋 `80c577a`의 Git 이력에서 확인할 수 있다.
 
 ```text
 Multi-Agent-Based-Video-Generation-Project/
@@ -103,7 +103,7 @@ Multi-Agent-Based-Video-Generation-Project/
 │   ├── requirements.txt            # 외부 런타임 의존성 없음
 │   └── .env.example                # 빈 키와 모델 설정 예시
 ├── Video_Production_Project.md     # 제안서 원본
-└── storyboard_web.py, src/, web/    # 이전 스토리보드 구현 보존본
+└── LICENSE                         # 저장소 라이선스
 ```
 
 # 5. 설치 및 실행 방법

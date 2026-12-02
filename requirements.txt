@@ -1,2 +1,0 @@
-# Storyboard API requests use httpx directly; tests replace network with MockTransport.
-httpx==0.28.1

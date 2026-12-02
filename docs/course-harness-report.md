@@ -8,10 +8,10 @@
 
 | 단계 | 프로젝트에 남긴 것 | 현재 상태 |
 | --- | --- | --- |
-| P1 제안서·결정 | [브리프](project-brief.md), [초기 질문](open-questions.md) | 기존 근거 활용. 이번 요청에 새 기술·비용 결정 없음 |
-| P2 규칙·책임 | [AGENTS](../AGENTS.md), [workflow](workflow.md), [ADR](decisions/README.md) | 기본 스킬 경로·개발 역할 연결 갱신 |
-| P3 스킬 | [계획](../.agents/skills/project-plan/SKILL.md)·[검증](../.agents/skills/project-check/SKILL.md)·[문서화](../.agents/skills/project-docs/SKILL.md) | 프로젝트 경로에 작성, 코드·검사·승인 권한 구분 |
-| P4 환경·검사 | 기존 가상환경, 테스트, [검사 기준](testing.md) | 환경·모듈 로딩·핵심 14개 실제 검사 |
+| P1 제안서·결정 | [브리프](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/docs/project-brief.md), [초기 질문](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/docs/open-questions.md) | 기존 근거 활용. 이번 요청에 새 기술·비용 결정 없음 |
+| P2 규칙·책임 | [AGENTS](../AGENTS.md), [workflow](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/docs/workflow.md), [ADR](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/docs/decisions/README.md) | 기본 스킬 경로·개발 역할 연결 갱신 |
+| P3 스킬 | [계획](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/.agents/skills/project-plan/SKILL.md)·[검증](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/.agents/skills/project-check/SKILL.md)·[문서화](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/.agents/skills/project-docs/SKILL.md) | 프로젝트 경로에 작성, 코드·검사·승인 권한 구분 |
+| P4 환경·검사 | 기존 가상환경, 테스트, [검사 기준](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/blob/80c577a25a132c519d8eef4d8b0bd339b6ed497c/docs/testing.md) | 환경·모듈 로딩·핵심 14개 실제 검사 |
 | P5 시험 운영 | 아래 사용 기록·점검 경로·회고 초안 | 파일 직접 읽기 수행, 자동 발견 미확인 |
 
 개발 하네스의 역할은 작성자·검토자·개인이다. 작성자는 허용 범위만 변경하고, 검토자는 소스·테스트를 고치지 않으며, 개인은 중요한 결정과 최종 채택을 맡는다. 서비스의 콘텐츠 기획·연출·제작 역할과 구분한다.
