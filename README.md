@@ -22,4 +22,4 @@ Set-Location .\prompt-harness
 
 현재 실행 경로는 `prompt-harness/app.py`입니다. 스토리보드·FFmpeg 코드, 이전 전용 테스트·설정·설계·스킬은 현재 트리에서 정리했습니다. 이전 구현은 [정리 전 커밋](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project/tree/80c577a25a132c519d8eef4d8b0bd339b6ed497c)에서 확인할 수 있습니다.
 
-제출 자료인 [제안서 원본](Video_Production_Project.md), [참고 프로젝트 분석](Video%20Production%20Agent%20Reference%20Project.md), [2026-11-16 중간 기록](docs/mid-report-20261116/mid-report.md), [당시 개발 하네스 과제 보고서](docs/course-harness-report.md)와 관련 이미지는 보존했습니다. 과거 보고서의 기능·명령은 당시 기록이며 현재 실행 안내와 구분합니다. 실제 키·개인 실행 결과·로컬 환경은 업로드하지 않습니다.
+제출 자료인 [제안서 원본](Video_Production_Project.md), [참고 프로젝트 분석](Video%20Production%20Agent%20Reference%20Project.md), [2026-11-16 중간 기록](docs/mid-report-20261116/mid-report.md), [당시 개발 하네스 과제 보고서](docs/course-harness-report.md)의 텍스트는 보존했습니다. 사용자 요청에 따라 이미지 파일은 공개 저장소에서 제외합니다. 과거 보고서의 기능·명령은 당시 기록이며 현재 실행 안내와 구분합니다. 실제 키·개인 실행 결과·로컬 환경은 업로드하지 않습니다.

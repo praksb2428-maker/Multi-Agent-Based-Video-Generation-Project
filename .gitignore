@@ -221,3 +221,16 @@ __marimo__/
 
 # Sanitized current-app configuration sample
 !prompt-harness/.env.example
+
+# Project-only publication: keep screenshots and image files local.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.bmp
+*.ico
+*.tif
+*.tiff
+*.avif

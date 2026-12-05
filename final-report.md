@@ -2,9 +2,7 @@
 
 > 주제 하나로 포지티브·네거티브 완성안을 함께 만들고, 사용자의 의도 승인과 GPT 검토를 거쳐 영어 프롬프트 쌍을 제공하는 로컬 프로그램이다.
 
-![대표 이미지: 현재 프롬프트 작성·승인·검토 흐름](assets/prompt-workflow.svg)
-
-- 시연 영상/이미지 : 위 이미지는 현재 코드의 흐름을 정리한 구조도다. 별도 시연 영상과 실제 사용자 결과는 공개하지 않는다.
+- 시연 영상/이미지 : 사용자 요청에 따라 이미지 파일은 공개 저장소에서 제외한다. 프로그램 흐름은 [텍스트 구조 설명](prompt-harness/docs/architecture.md)에서 확인할 수 있다. 별도 시연 영상과 실제 사용자 결과는 공개하지 않는다.
 - 배포 주소 : 공개 서비스 배포는 하지 않았다. [GitHub 소스](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project), 로컬 실행 주소 `http://127.0.0.1:8766/harness`를 사용한다.
 
 이 보고서는 2026-12-02 최신 작업본까지 반영한다. TXT 참조·연결 오류 안내·승인 대기 안내·두 프롬프트 상세화를 이번 공개 패키지에 동기화했다. 개인 환경·실행 결과·실 API 원응답은 제외했으며, 로컬 전체 검사와 공개 합성 검사의 범위를 구분한다.
@@ -100,7 +98,6 @@
 Multi-Agent-Based-Video-Generation-Project/
 ├── final-report.md                 # 현재 최종 보고서
 ├── mid-report-v2.md                # 중간 시점만 반영한 보고서
-├── assets/prompt-workflow.svg      # 현재 흐름 구조도
 ├── docs/final-report-review.md     # 보고서 사실·공개 범위 검토
 ├── prompt-harness/                 # 현재 실행 프로그램
 │   ├── app.py                      # 로컬 HTTP/UI 진입점
