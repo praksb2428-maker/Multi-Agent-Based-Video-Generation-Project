@@ -8,7 +8,14 @@
 - **검토와 검증 범위:** [최종 보고서 검토 기록](docs/final-report-review.md)
 - **중간 보고서:** [mid-report-v2.md](mid-report-v2.md) — 에이전트 설계·기본 연결까지의 중간 시점 기록
 
-Python 3.12로 `prompt-harness/`에 가상환경과 서버 전용 `.env`를 만든 뒤 `app.py --port 8766`을 실행합니다. 자세한 명령은 현재 프로그램 안내를 참고하세요. 텍스트 GPT API 사용에는 비용이 발생할 수 있습니다.
+다른 Windows PC에서는 **시작 메뉴에서 일반 PowerShell 또는 Windows Terminal을 열고** 실행하세요. 관리자 권한은 필요하지 않습니다. Python 3.12로 `prompt-harness/`에 가상환경과 서버 전용 `.env`를 만든 뒤 아래 명령으로 시작합니다. 다운로드·설정·재시작 순서는 [일반 사용자 환경 실행 안내](prompt-harness/README.md#일반-사용자-환경에서-실행)를 따릅니다.
+
+```powershell
+Set-Location .\prompt-harness
+.\.venv\Scripts\python.exe -B -X utf8 app.py --port 8766
+```
+
+첫 명령은 내려받은 저장소의 최상위 폴더에서 실행합니다. PowerShell 창을 켜 둔 상태로 `http://127.0.0.1:8766/harness`에 접속하세요. Codex 등 도구의 제한된 터미널에서 실행하면 localhost가 열려도 외부 GPT 연결이 차단될 수 있습니다. GitHub 다운로드만으로 실행 권한이나 API 키가 다른 PC로 복사되지는 않습니다. 텍스트 GPT API 사용에는 비용이 발생할 수 있습니다.
 
 2026-12-02 최신화에는 TXT3종의 분야별 참조, 포지티브·네거티브 상세 묘사, 승인 후 의미 보존 지침, 네트워크 연결 거부 진단과 영어 출력 진행 안내를 포함합니다. 실제 GPT의 제한된 연결 성공과 미검증 품질 항목은 최종 보고서에서 구분합니다.
 
