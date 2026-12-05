@@ -4,7 +4,7 @@ import json
 import re
 import time
 
-STAGES=('prompt','enhance','compose','review1','refine','review2','translate','review3')
+STAGES=('prompt','examples','enhance','compose','review1','refine','review2','translate','review3')
 STATES={'running','awaiting_host','awaiting_approval','blocked','cancelled','completed'}
 
 class ContractError(ValueError):pass

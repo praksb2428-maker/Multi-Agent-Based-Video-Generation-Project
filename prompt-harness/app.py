@@ -77,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             body=strict_json(raw)
             if path=='/api/runs':self.reply(201,self.server.harness.create(body))
             elif path=='/api/prompt-runs':self.reply(201,self.server.harness.pipeline.create(body))
-            elif match:=re.fullmatch('/api/runs/([0-9a-f]{32})/(claim|result|fail|approve|rework|cancel|intent_approve|intent_select)',path):self.reply(200,self.server.harness.action(match[1],body,match[2]))
+            elif match:=re.fullmatch('/api/runs/([0-9a-f]{32})/(claim|result|fail|approve|rework|cancel|intent_approve|intent_select|example_select)',path):self.reply(200,self.server.harness.action(match[1],body,match[2]))
             else:self.reply(404,{'error':'지원하지 않는 경로입니다.'})
         except (ValueError,OSError,KeyError,TypeError) as e:self.handle_error(e)
 

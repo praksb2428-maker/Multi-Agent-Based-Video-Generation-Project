@@ -126,7 +126,7 @@ def request_profile(state):
     profile = state.get('reference_profile')
     if (not isinstance(profile, dict) or not isinstance(state.get('reference_sha256'), str) or
             digest(profile) != state['reference_sha256'] or
-            profile.get('original_sha256') != digest(state['brief']) or
+            profile.get('original_sha256') != digest(state.get('reference_brief', state['brief'])) or
             profile.get('purpose') != state['purpose']):
         raise ReferenceLibraryError('작업에 결속된 보강 참고자료가 변경됐습니다.')
     return copy.deepcopy(profile)
