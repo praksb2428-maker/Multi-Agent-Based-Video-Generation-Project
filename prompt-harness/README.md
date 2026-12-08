@@ -111,6 +111,6 @@ Node.js는 UI 검사에만 필요합니다. 공개 검사는 합성 데이터·�
 node --test tests/test_harness_base_ui.js tests/test_prompt_pipeline_ui.js tests/test_prompt_examples_ui.js
 ```
 
-개인 로컬 결과·실 API 원응답 기반 회귀 자료는 공개본에서 제외했습니다. 새 예시 선택 기능은 합성 응답으로 단일 선택·승인·7/8회 흐름과 모의 화면을 검사했습니다. 사용자가 제공한 2026-12-05 화면에서도 예시4개·선택 후 두 완성안·최종 영어 두 본문 표시를 확인했습니다. 해당 화면은 전체 API 원응답·각 검토 결과·과금량을 독립 검증한 자료는 아닙니다. 새 공개 검사 결과는 [새 기능 안내](docs/four-examples.md#검증-범위)에, 이전 계약6의 실 API 검증 범위는 [최종 보고서](../final-report.md#62-성능-평가)에 구분합니다. 다양한 주제의 품질·99% 유사도·모델별 생성 결과·비용 절감은 미입증입니다.
+개인 로컬 결과·실 API 원응답 기반 회귀 자료는 공개본에서 제외했습니다. 새 예시 선택 기능은 합성 응답으로 단일 선택·승인·7/8회 흐름과 모의 화면을 검사했습니다. 사용자가 제공한 2026-12-05 화면에서도 예시4개·선택 후 두 완성안·최종 영어 두 본문 표시를 확인했습니다. 해당 화면은 전체 API 원응답·각 검토 결과·과금량을 독립 검증한 자료는 아닙니다. 새 공개 검사 결과는 [새 기능 안내](docs/four-examples.md#검증-범위)에, 이전 계약6의 실 API 검증 범위는 [최종 보고서](../README.md#62-성능-평가)에 구분합니다. 다양한 주제의 품질·99% 유사도·모델별 생성 결과·비용 절감은 미입증입니다.
 
-[설계](docs/architecture.md) · [역할과 API 흐름](docs/prompt-api-workflow.md) · [계약 6 상세](docs/agent-blueprints-v4/13-server-owned-draft-structure.md) · [최종 보고서](../final-report.md)
+[설계](docs/architecture.md) · [역할과 API 흐름](docs/prompt-api-workflow.md) · [계약 6 상세](docs/agent-blueprints-v4/13-server-owned-draft-structure.md) · [최종 보고서](../README.md)
