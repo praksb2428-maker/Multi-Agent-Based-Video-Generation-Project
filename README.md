@@ -1,6 +1,6 @@
 # 이미지·영상 프롬프트 엔지니어링 프로젝트
 
-주제 하나로 GPT가 예시 4개를 먼저 작성하고, 사용자가 선택한 하나를 포지티브·네거티브 완성안으로 보강하는 로컬 하네스입니다. 두 본문 전체의 사용자 승인과 단계별 GPT 검토 후 영어 프롬프트 쌍을 제공합니다. 이미지·영상 생성은 사용자가 외부 도구에서 수행합니다.
+주제 하나로 포지티브·네거티브 완성안을 작성하는 로컬 하네스입니다. 원문을 바로 보강하거나, GPT가 만든 예시 4개 중 하나를 선택해 보강할 수 있습니다. 두 본문 전체의 사용자 승인과 단계별 GPT 검토 후 영어 프롬프트 쌍을 제공합니다. 이미지·영상 생성은 사용자가 외부 도구에서 수행합니다.
 
 - **현재 프로그램:** [prompt-harness/README.md](prompt-harness/README.md)
 - **새 예시 선택 기능:** [예시 4개 생성 → 하나 선택 → 상세 보강](prompt-harness/docs/four-examples.md)
@@ -32,7 +32,7 @@ Set-Location .\prompt-harness
 
 > 주제 하나로 포지티브·네거티브 완성안을 함께 만들고, 사용자의 의도 승인과 GPT 검토를 거쳐 영어 프롬프트 쌍을 제공하는 로컬 프로그램이다.
 
-- 시연 영상/이미지 : 사용자 요청에 따라 이미지 파일은 공개 저장소에서 제외한다. 프로그램 흐름은 [텍스트 구조 설명](prompt-harness/docs/architecture.md)에서 확인할 수 있다. 별도 시연 영상과 실제 사용자 결과는 공개하지 않는다.
+- 워크플로우 : [시스템 아키텍처](#31-시스템-아키텍처)에 에이전트 이름과 두 시작 경로를 표시한 Mermaid 구조도를 제공한다. 프로그램 사용 화면과 생성 이미지는 추가하지 않는다.
 - 배포 주소 : 공개 서비스 배포는 하지 않았다. [GitHub 소스](https://github.com/praksb2428-maker/Multi-Agent-Based-Video-Generation-Project), 로컬 실행 주소 `http://127.0.0.1:8766/harness`를 사용한다.
 
 이 보고서는 2026-12-02 최신 작업본까지 반영한다. TXT 참조·연결 오류 안내·승인 대기 안내·두 프롬프트 상세화를 이번 공개 패키지에 동기화했다. 개인 환경·실행 결과·실 API 원응답은 제외했으며, 로컬 전체 검사와 공개 합성 검사의 범위를 구분한다.
@@ -75,9 +75,41 @@ Set-Location .\prompt-harness
 
 ## 3.1. 시스템 아키텍처
 
-- 에이전트 워크플로우 : `입력 → intent_enhancer → 두 완성안 일괄 사용자 승인 → polarity_writer → precision_reviewer 1차 → 필요 시 refine 1회 → precision_reviewer 2차 → english_translator → equivalence_reviewer 3차 → 영어 쌍 출력`이다. `coordinator`가 코드로 실행 순서와 상태를 관리한다. 정상 6회, 수리 포함 최대 7회 GPT 요청이며, 최초 1회 이후에는 사람의 승인 전까지 후속 호출이 없다.
+다음은 2026-12-08 기준 최신 흐름이다. 바로 보강과 예시 선행은 같은 보강·승인·검토·번역 구현을 사용한다.
 
-상단 구조도와 [실제 파일별 구조](prompt-harness/docs/architecture.md), [API 워크플로우](prompt-harness/docs/prompt-api-workflow.md)에 상세 흐름을 정리했다.
+```mermaid
+flowchart TD
+    accTitle: 프롬프트 하네스의 에이전트별 최신 워크플로우
+    accDescr: 코드 관리자 아래에서 원문 바로 보강과 예시 선택을 지원하며 사용자 승인 후 작성, 정밀 검토, 번역과 의미 검토를 진행한다.
+    subgraph C["coordinator · Python 코드 관리자"]
+        A["사용자<br/>주제·이미지 또는 영상 용도 입력<br/>API 전송·호출 한도 동의"] --> M{"시작 방식"}
+        M -->|바로 보강 · 계약6| H["intent_enhancer<br/>Positive·Negative 두 완성안 보강"]
+        M -->|예시 선행 · 계약7| X["intent_enhancer<br/>예시 4개 생성"]
+        X --> Y["사용자<br/>예시 하나 선택"]
+        Y --> H
+        H --> G{"사용자<br/>두 본문 전체 의도 승인"}
+        G -->|승인| W["polarity_writer<br/>승인본 다듬기"]
+        G -->|거절| S["중단<br/>원문·조건을 보완해 새 작업 시작"]
+        W --> R1{"precision_reviewer<br/>정밀도 1차 검토"}
+        R1 -->|통과| R2{"precision_reviewer<br/>정밀도 2차 검토"}
+        R1 -->|승인 범위 안에서 수리 가능| F["polarity_writer<br/>조건부 수리 1회"]
+        F --> R2
+        R1 -->|수리 불가·불확실| S
+        R2 -->|통과| T["english_translator<br/>영어 Positive·Negative 번역"]
+        R2 -->|실패·불확실| S
+        T --> R3{"equivalence_reviewer<br/>원문·영문 의미 일치 3차 검토"}
+        R3 -->|통과| O["최종 영어 프롬프트 쌍<br/>화면 표시·텍스트 내보내기"]
+        R3 -->|실패·불확실| S
+    end
+```
+
+- `coordinator`는 GPT 에이전트가 아닌 Python 코드 관리자다. 단계 순서, 사용자 승인, 후보 revision·SHA와 호출 누계를 관리하며 별도 GPT 호출을 하지 않는다.
+- `intent_enhancer`는 원문 바로 보강에서는 완성안 보강 1회, 예시 선행에서는 예시 생성과 선택 후 보강으로 2회 호출한다. 예시 선택은 두 완성안 전체의 의도 승인과 별개다.
+- `precision_reviewer`는 1차와 2차 검토에 같은 역할로 호출한다. 1차에서 승인 범위 안의 수리가 가능하고 불확실한 검토 항목이 없을 때만 `polarity_writer`가 1회 수리한다. 2차 실패는 추가 수리 없이 중단한다.
+- `english_translator`가 번역하고 `equivalence_reviewer`가 승인 의미와 원문·영문 일치를 검토한다. 3차 통과 후에만 최종 영어 두 본문을 표시·내보낸다.
+- 바로 보강은 정상 **6회·최대7회**, 예시 선행은 정상 **7회·최대8회**다. 사용자 선택·승인과 코드 관리자는 API 호출 횟수에 포함되지 않는다. 각 API 단계의 오류·결과 불명·실패·불확실은 정해진 중단 규칙을 따르며 자동 재시도하지 않는다.
+
+[실제 파일별 구조](prompt-harness/docs/architecture.md)와 [API 워크플로우](prompt-harness/docs/prompt-api-workflow.md)에 실행 계약을 정리했다. 아래 보고서의 기존 실증·비용 기록은 기록 당시의 범위로 유지한다.
 
 ## 3.2. 핵심 에이전트 루프 및 접근법
 
@@ -121,7 +153,7 @@ Set-Location .\prompt-harness
 
 ## 4.4. 디렉토리 구조
 
-- 현재 앱은 `prompt-harness/`에 둔다. 루트의 보고서·제안서와 보고서 이미지는 보존한다. 이전 스토리보드 코드와 전용 테스트·설정·설계는 2026-12-02 현재 트리에서 정리했으며, 정리 전 커밋 `80c577a`의 Git 이력에서 확인할 수 있다.
+- 현재 앱은 `prompt-harness/`에 둔다. 루트의 보고서·제안서 텍스트를 보존하며, 현재 워크플로우는 Mermaid 구조도로 표시한다. 프로그램 사용 화면과 생성 이미지는 공개본에 추가하지 않는다. 이전 스토리보드 코드와 전용 테스트·설정·설계는 2026-12-02 현재 트리에서 정리했으며, 정리 전 커밋 `80c577a`의 Git 이력에서 확인할 수 있다.
 
 다음 트리는 이번에 동기화한 공개 패키지 기준이다. `src/prompt_references.py`, `references/prompt-enhancement/`의 TXT3종과 manifest, 상세화 지침·추가 합성 검사를 포함한다. 개인 실 API 원응답 기반 회귀 자료와 실행 결과는 포함하지 않는다.
 
