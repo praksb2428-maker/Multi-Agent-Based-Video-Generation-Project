@@ -35,3 +35,46 @@ test('new start explicitly requests the eight-call example-first workflow',async
  p.context.fetch=async(path,options)=>{assert.equal(path,'/api/prompt-runs');const body=JSON.parse(options.body);assert.equal(body.examples_first,true);assert.equal(body.authorized,true);return {ok:true,json:async()=>({...run(),state:'running'})};};
  p.elements.get('api-form').onsubmit({preventDefault(){}});await tick();await tick();assert.equal(p.elements.get('api-authorize').checked,false);
 });
+
+test('direct enhancement omits examples flag and waits for the existing full-pair approval',async()=>{
+ const p=page();await tick();p.elements.get('api-authorize').checked=true;
+ vm.runInContext("$('original').value='원문을 그대로 보강';$('purpose').value='image';",p.context);
+ let request;
+ p.context.fetch=async(path,options)=>{request={path,body:JSON.parse(options.body)};return {ok:true,json:async()=>({...run(),prompt_contract_version:6,state:'running',active_stage:'enhance',budget:{used:0,limit:7},outputs:{}})};};
+ p.elements.get('api-form').onsubmit({preventDefault(){},submitter:{id:'api-enhance'}});await tick();await tick();
+ assert.equal(request.path,'/api/prompt-runs');assert.equal(request.body.brief,'원문을 그대로 보강');assert.equal(request.body.purpose,'image');assert.equal(request.body.authorized,true);assert.equal('examples_first' in request.body,false);
+ assert.equal(p.elements.get('examples-panel').hidden,true);assert.equal(p.elements.get('intent-approve').disabled,true);assert.equal(p.elements.get('api-authorize').checked,false);
+});
+
+test('explicit examples button retains the example-first request',async()=>{
+ const p=page();await tick();p.elements.get('api-authorize').checked=true;
+ let body;p.context.fetch=async(path,options)=>{body=JSON.parse(options.body);return {ok:true,json:async()=>run()};};
+ p.elements.get('api-form').onsubmit({preventDefault(){},submitter:{id:'api-create'}});await tick();await tick();
+ assert.equal(body.examples_first,true);assert.equal(p.elements.get('examples-panel').hidden,false);
+});
+
+test('both start buttons require consent and configured server',async()=>{
+ const p=page();await tick();
+ for(const name of ['api-create','api-enhance'])assert.equal(p.elements.get(name).disabled,true);
+ p.elements.get('api-authorize').checked=true;p.elements.get('api-authorize').onchange();
+ for(const name of ['api-create','api-enhance'])assert.equal(p.elements.get(name).disabled,false);
+ vm.runInContext('boot.prompt_pipeline.configured=false;controls()',p.context);
+ for(const name of ['api-create','api-enhance'])assert.equal(p.elements.get(name).disabled,true);
+});
+
+test('direct submission without consent sends no API request',async()=>{
+ const p=page();await tick();
+ p.elements.get('api-form').onsubmit({preventDefault(){},submitter:{id:'api-enhance'}});await tick();await tick();
+ assert.equal(p.calls.length,1);assert.match(p.elements.get('error').textContent,/허가/);
+});
+
+test('pending direct start locks both buttons and ignores a duplicate start',async()=>{
+ const p=page();await tick();p.elements.get('api-authorize').checked=true;
+ let finish,count=0;
+ p.context.fetch=async()=>{count++;await new Promise(resolve=>{finish=resolve;});return {ok:true,json:async()=>({...run(),prompt_contract_version:6,state:'running',active_stage:'enhance',budget:{used:0,limit:7},outputs:{}})};};
+ const event={preventDefault(){},submitter:{id:'api-enhance'}};
+ p.elements.get('api-form').onsubmit(event);await tick();
+ for(const name of ['api-create','api-enhance'])assert.equal(p.elements.get(name).disabled,true);
+ p.elements.get('api-form').onsubmit(event);await tick();assert.equal(count,1);
+ finish();await tick();await tick();assert.equal(p.elements.get('api-authorize').checked,false);
+});
